@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:wght@600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { min-height: 100dvh; }
+
+body {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: #f6e7c8;
+  background: radial-gradient(ellipse at 50% 0%, #6b4428 0%, #3a2312 55%, #1e1209 100%);
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.yt-wrap {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0.01;
+  pointer-events: none;
+}
+
+.screen {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  animation: fade 0.6s ease both;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(246, 231, 200, 0.18);
+  border-radius: 20px;
+  padding: 32px 22px;
+  backdrop-filter: blur(6px);
+}
+
+h1 { font-size: 30px; }
+.muted { opacity: 0.75; }
+.hint { opacity: 0.55; font-size: 14px; }
+.error { color: #ff9b8a; }
+.lock { font-size: 44px; }
+
+.pin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  align-items: center;
+}
+
+.pin {
+  width: 200px;
+  font-size: 28px;
+  letter-spacing: 0.4em;
+  text-align: center;
+  color: #f6e7c8;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid rgba(246, 231, 200, 0.4);
+  outline: none;
+  padding: 6px 0;
+}
+
+.primary {
+  background: #e8c77b;
+  color: #2a170c;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+.primary:disabled { opacity: 0.5; }
+
+.gift {
+  font-size: 96px;
+  animation: bounce 1.6s ease-in-out infinite;
+}
+
+.counter { opacity: 0.6; letter-spacing: 0.15em; font-size: 14px; }
+
+/* Funda + vinilo */
+.stage {
+  position: relative;
+  width: min(88vw, 380px);
+  aspect-ratio: 1 / 0.72;
+  cursor: pointer;
+  animation: fade 0.5s ease both;
+}
+
+.cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72%;
+  aspect-ratio: 1;
+  z-index: 2;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+
+.vinyl {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  width: 72%;
+  aspect-ratio: 1;
+  z-index: 1;
+  transition: left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vinyl.out { left: 28%; }
+
+.disc {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    conic-gradient(transparent 0 20%, rgba(255, 255, 255, 0.14) 25%, transparent 30% 70%, rgba(255, 255, 255, 0.14) 75%, transparent 80%),
+    repeating-radial-gradient(circle, #101010 0 2px, #1d1d1d 3px 4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  animation: spin 4s linear infinite;
+  animation-play-state: paused;
+}
+.disc.spin { animation-play-state: running; }
+
+.label {
+  position: absolute;
+  inset: 32%;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  border: 3px solid #e8c77b;
+}
+.label::after {
+  content: '';
+  position: absolute;
+  inset: 42%;
+  border-radius: 50%;
+  background: #1a1208;
+}
+
+.title { font-size: 24px; margin-top: 6px; }
+.song { opacity: 0.7; font-size: 15px; }
+.dedication {
+  font-family: 'Caveat', cursive;
+  font-size: 28px;
+  line-height: 1.2;
+  max-width: 320px;
+}
+
+.controls { display: flex; gap: 14px; align-items: center; margin-top: 4px; }
+.ctrl {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 231, 200, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6e7c8;
+  font-size: 20px;
+  cursor: pointer;
+}
+.ctrl.main {
+  width: 68px;
+  height: 68px;
+  background: #e8c77b;
+  color: #2a170c;
+  font-size: 26px;
+}
+
+.dots { display: flex; gap: 10px; margin-top: 4px; }
+.dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(246, 231, 200, 0.3);
+  cursor: pointer;
+}
+.dot.active { background: #e8c77b; transform: scale(1.35); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }

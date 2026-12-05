@@ -1,0 +1,18 @@
+[
+  {
+    "title": "Primer recuerdo",
+    "song": "Canción 1",
+    "dedication": "Aquí va una dedicatoria 💛",
+    "photo": "https://picsum.photos/seed/vinilo1/900/900",
+    "youtubeId": "kJQP7kiw5Fk",
+    "start": 0
+  },
+  {
+    "title": "Segundo recuerdo",
+    "song": "Canción 2",
+    "dedication": "Otro momento que me encanta ✨",
+    "photo": "https://picsum.photos/seed/vinilo2/900/900",
+    "youtubeId": "JGwWNGJdvx8",
+    "start": 0
+  }
+]
